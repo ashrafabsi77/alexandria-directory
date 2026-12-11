@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل الإسكندرية التجاري — نموذج</title>
+<meta name="description" content="نموذج لدليل تجاري لمحافظة الإسكندرية، مع قائمة وخرائط وصور أمثلة.">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101417);--paper:light-dark(#f7fafc,#182025);--ink:light-dark(#111a20,#eef3f6);--mute:light-dark(#566670,#9fb0ba);--rule:light-dark(#dde6ec,#2c3a43);--hero:#0b5fa5;--hero-ink:#fff;--gold:#f2b632;--sea:light-dark(#0b5fa5,#6db7f2)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+a{color:var(--sea)}button,input{font:inherit}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin-inline:auto}
+.cover{background:linear-gradient(180deg,#0a3f73 0%,#0b5fa5 45%,#4aa3df 100%);color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(130px,20vw,230px)}
+.cover .wrap{position:relative;z-index:2}.skyline{position:absolute;left:0;bottom:0;width:min(100%,900px);aspect-ratio:3/1;z-index:1;pointer-events:none;background:url(photos/cover.jpg) center bottom/cover no-repeat;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent 100%),linear-gradient(to top,#000 70%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 55%,transparent 100%),linear-gradient(to top,#000 70%,transparent 100%);mask-composite:intersect}
+@media(max-width:700px){.skyline{width:100%;opacity:.8}}
+.cover .wrap{display:grid;gap:18px}
+.ed{display:inline-block;background:var(--gold);color:#2a1d00;font-weight:700;font-size:14px;padding:3px 12px;border-radius:999px}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.1;margin:8px 0}
+.lede{margin:0;max-width:38em;font-size:17px;opacity:.92}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:700}.stats b{font:700 22px "Readex Pro"}
+.search{display:grid;grid-template-columns:1fr auto;background:#fff;border-radius:16px;padding:8px;gap:8px}
+.search input{border:0;outline:0;padding:10px 14px;font-size:17px;background:transparent;color:#111}
+.search button{border:0;border-radius:10px;background:#0a3f73;color:#fff;padding:0 22px;font-weight:700;min-height:46px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer;min-height:38px}
+.chip[aria-pressed=true]{background:#fff;color:#0a3f73}
+.book{display:grid;grid-template-columns:230px 1fr;max-width:1240px;margin-inline:auto}
+.tabs{display:flex;flex-direction:column;gap:4px;padding-top:20px;position:sticky;top:0;align-self:start;max-height:100svh;overflow:auto}
+.tab{display:flex;gap:8px;align-items:center;border:0;background:var(--paper);color:var(--ink);text-align:start;padding:9px 12px;border-radius:0 12px 12px 0;border-inline-start:8px solid var(--c);cursor:pointer;min-height:42px}
+.tab .n{margin-inline-start:auto;color:var(--mute);font-size:13px}
+.tab[aria-pressed=true]{background:var(--c);color:#fff;font-weight:700}.tab[aria-pressed=true] .n{color:#fff}
+.page{background:var(--paper);border-inline-start:1px solid var(--rule);padding:22px clamp(14px,3vw,34px) 40px;min-height:70vh}
+.pagehead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.pagehead h2{margin:0;font-size:clamp(22px,3vw,30px)}.meta,.note{color:var(--mute);font-size:14px}
+.subs{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;margin-top:6px}
+.sub{border:1.5px solid var(--c);background:transparent;color:var(--ink);border-radius:999px;padding:3px 12px;font-size:14px;cursor:pointer;min-height:34px}
+.sub[aria-pressed=true]{background:var(--c);color:#fff}
+.viewsw{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin-inline-start:auto}
+.viewsw button{border:0;background:transparent;color:var(--ink);padding:5px 14px;min-height:38px;font-weight:700;cursor:pointer}
+.viewsw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.list{columns:2 340px;column-gap:36px;column-rule:1px solid var(--rule);margin-top:6px}
+.entry{break-inside:avoid;display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 0;border:0;border-bottom:1px solid var(--rule);background:none;width:100%;text-align:start;color:inherit;cursor:pointer}
+.entry h3{font-size:18px;margin:0;line-height:1.3}.entry:hover h3{color:var(--sea)}
+.entry .l2{color:var(--mute);font-size:14px}.entry .l3{font-size:14px;margin-top:3px}
+.thumb{width:96px;height:72px;border-radius:12px;overflow:hidden;position:relative;display:block;background:#eef2f5}
+.thumb svg,.thumb img,.shot svg,.shot img{display:block;width:100%;height:100%}
+.thumb img,.shot img{object-fit:contain}
+.mitha{position:absolute;bottom:5px;right:5px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px}
+.more{display:block;margin:18px auto;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:12px;padding:8px 24px;font-weight:700;cursor:pointer}
+.phone{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:700}
+.showcase{margin:14px 0 4px}.showcase h2{font-size:18px;margin:0 0 8px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.strip button{flex:none;width:210px;height:150px;border:0;padding:0;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;scroll-snap-align:start;background:#eef2f5}
+.strip svg,.strip img{width:100%;height:100%;display:block}.strip img{object-fit:contain}
+.strip span.cap{position:absolute;inset:auto 0 0;padding:14px 8px 5px;color:#fff;font-size:13px;font-weight:700;text-align:start;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.map{height:min(70vh,560px);min-height:360px;border-radius:16px;overflow:hidden;background:light-dark(#dcecf5,#12262f)}
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px;margin-top:14px}
+.mapcard h3{margin:0 0 2px;font-size:18px}.mapcard p{margin:0 0 8px;color:var(--mute);font-size:14px}.mapcard .map{height:380px;min-height:0}
+.leaflet-container{font:inherit}
+dialog{border:0;border-radius:20px;padding:0;width:min(640px,94vw);max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.cbody{padding:18px 20px 22px;display:grid;gap:12px}
+.shot{height:260px;border-radius:14px;overflow:hidden;position:relative;background:#eef2f5;cursor:zoom-in}
+.gal{display:flex;gap:6px;overflow-x:auto}.gal button{flex:none;width:76px;height:58px;border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;cursor:pointer;background:#eef2f5}
+.gal button[aria-current=true]{border-color:var(--sea)}.gal svg,.gal img{width:100%;height:100%;display:block}
+.minimap{height:170px;border-radius:14px;overflow:hidden}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:12px;font-weight:700;text-decoration:none;border:0;cursor:pointer;background:var(--sea);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--rule)}
+.x{position:sticky;top:0;float:left;margin:10px;z-index:5;border:0;background:rgba(0,0,0,.65);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px}
+#zoom img,#zoom svg{width:100%;height:auto;max-height:86vh;display:block;object-fit:contain}
+.join{background:var(--ink);color:var(--bg)}.join h2{font-size:clamp(26px,4vw,40px);margin:0 0 8px}
+footer{padding:20px max(5vw,16px);color:var(--mute);font-size:14px}
+@media(max-width:820px){.book{grid-template-columns:1fr}.tabs{position:static;flex-direction:row;overflow-x:auto;max-height:none;padding:12px 8px 0}.tab{flex:none;border-radius:12px;border-inline-start:0;border-bottom:5px solid var(--c)}.page{border:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band cover"><div class="skyline" role="img" aria-label="قلعة قايتباي وكورنيش الإسكندرية"></div><div class="wrap">
+ <div><span class="ed">نموذج تجريبي · تنفيذ بي أون لاين</span>
+ <h1>دليل الإسكندرية التجاري</h1>
+ <p class="lede">كل نشاط في عروس البحر المتوسط: الهاتف والعنوان والخريطة وروابط التواصل في بطاقة واحدة.</p></div>
+ <div class="stats" id="stats"></div>
+ <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="ابحث باسم النشاط أو الحي… مثلاً: صيدلية سموحة" autocomplete="off"><button>بحث</button></form>
+ <div class="chips" id="areas" aria-label="المنطقة"></div>
+</div></header>
+<main class="book">
+ <nav class="tabs" id="tabs" aria-label="الأقسام"></nav>
+ <section class="page">
+  <div class="pagehead"><h2 id="pt">كل الأقسام</h2><span class="meta" id="pm"></span>
+   <div class="viewsw" role="group"><button data-v="list" aria-pressed="true">قائمة</button><button data-v="map" aria-pressed="false">خريطة</button><button data-v="models" aria-pressed="false">نماذج الخرائط</button></div>
+   <div class="subs" id="subs" hidden></div>
+   <span class="note" id="sn">الأنشطة المكتوب عليها «مثال» أسماء وبيانات وصور توضيحية، وليست محلات حقيقية.</span></div>
+  <div id="lv"><div id="show" class="showcase"></div><div class="list" id="list"></div><button class="more" id="more" hidden>عرض المزيد</button></div>
+  <div id="mv" hidden><div class="map" id="map"></div></div>
+  <div id="models" hidden></div>
+ </section>
+</main>
+<section class="band join"><div class="wrap"><h2>احجز لمتجرك داخل الدليل</h2><p>بطاقة لنشاطك فيها الهاتف والعنوان وساعات العمل وكل روابطك، وتظهر في البحث حسب القسم والحي. (الأسعار تُحدَّد عند الإطلاق.)</p></div></section>
+<footer>دليل الإسكندرية التجاري — نموذج · تنفيذ شركة بي أون لاين لتكنولوجيا المعلومات</footer>
+<dialog id="card"></dialog><dialog id="zoom"><button class="x" aria-label="إغلاق">✕</button><div id="zb"></div></dialog>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const CATS=[{"id":"food","n":"مطاعم ومأكولات","c":"#d9480f","subs":["مطاعم","مشاوي","شاورما","بيتزا","حلويات وكيك","مخابز","عصائر وعصير طازج","مطابخ منزلية","كافيهات","توصيل طعام"]},{"id":"market","n":"بقالة وسوبرماركت","c":"#2b8a3e","subs":["سوبرماركت","بقالة","خضار وفواكه","لحوم ودواجن","أسماك","ألبان وأجبان","توابل وبهارات","مواد تموينية بالجملة","مواد غذائية منزلية"]},{"id":"health","n":"صحة وصيدليات","c":"#0b7a83","subs":["صيدليات","صيدليات مناوبة","مستلزمات طبية","مختبرات تحاليل","بصريات ونظارات","عيادات أسنان","عيادات أطباء","أجهزة طبية","مستلزمات كبار السن","مراكز علاج طبيعي"]},{"id":"beauty","n":"جمال وعناية","c":"#c2255c","subs":["صالونات تجميل نسائية","حلاقة رجالية","كوزمتكس ومستحضرات تجميل","عطور","مراكز تجميل ومساج","أدوات حلاقة","منتجات العناية بالبشرة","مستلزمات الشعر"]},{"id":"fashion","n":"ملابس وأزياء","c":"#a61e4d","subs":["ملابس نسائية","ملابس رجالية","ملابس أطفال","عبايات","فساتين سهرة","أحذية","حقائب","ملابس رياضية","ملابس داخلية","خياطة وتفصيل","ملابس مستعملة","إكسسوارات وموضة"]},{"id":"wed","n":"أفراح ومناسبات","c":"#b08d1e","subs":["قاعات أفراح","كوافير عرائس","فساتين زفاف","بدل أفراح","تصوير مناسبات","ضيافة وتقديم","فرق زفة ودبكة","تأجير سيارات زفاف","كيك مناسبات","هدايا وبالونات وديكور","مطربون"]},{"id":"mobile","n":"جوالات وإلكترونيات","c":"#1864ab","subs":["جوالات جديدة","جوالات مستعملة","ملحقات جوال","صيانة جوالات","لابتوب وكمبيوتر","صيانة كمبيوتر","شاشات وتلفزيونات","كاميرات","ألعاب وبلايستيشن"]},{"id":"elec","n":"أجهزة كهربائية","c":"#364fc7","subs":["ثلاجات وغسالات","مكيفات","أفران وأجهزة مطبخ","أجهزة منزلية صغيرة","صيانة أجهزة كهربائية","مراوح وسخانات"]},{"id":"home","n":"أدوات ومستلزمات منزلية","c":"#7048e8","subs":["أواني طبخ","أدوات مطبخ","بلاستيكيات","منظفات","أدوات تنظيف","عدّة البيت","أثاث منزلي","مفروشات وستائر","سجاد وموكيت","أدوات ديكور"]},{"id":"power","n":"طاقة وكهرباء","c":"#f08c00","subs":["طاقة شمسية","بطاريات وإنفرترات","مواد كهربائية","إضاءة ولمبات","مولدات كهرباء","صيانة مولدات"]},{"id":"build","n":"مواد بناء وأدوات","c":"#5c4033","subs":["مواد بناء","أدوات كهربائية","أدوات صحية","بلاط ورخام","دهانات","أبواب ونوافذ ألمنيوم","حدادة","عِدد ومعدات","تأجير عِدد ومعدات","محلات مواد بناء"]},{"id":"crafts","n":"حرف وصيانة منزلية","c":"#e67700","subs":["سباكة","كهرباء منزلية","نجارة","تكييف وتبريد","دهان وديكور","تنظيف منازل","صيانة عامة","مكافحة حشرات","تركيب وتصنيع","حرف ومهن"]},{"id":"cars","n":"سيارات","c":"#343a40","subs":["معارض سيارات","تأجير سيارات","قطع غيار","كراجات صيانة","إطارات وبطاريات","غسيل سيارات","إكسسوارات سيارات","خدمات السيارات","زيوت وشحم"]},{"id":"move","n":"نقل وتوصيل","c":"#ff6b00","subs":["توصيل طرود","توصيل طلبات","ديلفري","شركات شحن","نقل عفش","مكاتب تاكسيات","خدمات مشاوير","شركات تخزين"]},{"id":"edu","n":"تعليم وتدريب","c":"#2f9e44","subs":["مدارس خاصة","روضات","مراكز تقوية وتوجيهي","تعليم لغات","برمجة وكمبيوتر","دورات مهنية","تعليم وتدريب","مراكز تحفيظ القرآن","مدارس تعليم السياقة","جامعات وكليات","أكاديميات رقمية"]},{"id":"office","n":"مكاتب وخدمات مهنية","c":"#495057","subs":["محامون","مكاتب محاماة","كتّاب عدل","مكاتب محاسبة","استشارات","دراسات جدوى","ترجمة","تصميم جرافيك","تسويق رقمي","تصوير وفيديو","مكاتب هندسية","خدمات مكتبية"]},{"id":"realty","n":"عقارات","c":"#0f2a3d","subs":["شقق للبيع","شقق للإيجار","أراضٍ","محلات تجارية","مكاتب للإيجار","مكاتب عقارات"]},{"id":"money","n":"مالية وصرافة","c":"#0d5c3a","subs":["صرافة","حوالات","بنوك وصرافات","محافظ إلكترونية","شركات تأمين"]},{"id":"telecom","n":"اتصالات وإنترنت","c":"#062a4f","subs":["شرائح وحزم","بطاقات إنترنت","راوترات ومقويات","صيانة شبكات","شحن رصيد","نقاط شحن"]},{"id":"fuel","n":"وقود ومياه وغاز","c":"#1a1a1a","subs":["محطات وقود","سولار وبنزين","غاز منزلي","مياه تحلية","جالونات مياه","خزانات مياه"]},{"id":"books","n":"كتب وقرطاسية وطباعة","c":"#6b3e1a","subs":["مكتبات","قرطاسية","طباعة وتصوير","كروت دعوات","لوحات إعلانية","مستلزمات مدرسية"]},{"id":"agri","n":"زراعة وحيوانات","c":"#5c940d","subs":["مشاتل","أدوات زراعية","مستلزمات حيوانات","عيادات بيطرية"]},{"id":"fun","n":"ترفيه ورياضة","c":"#7c3aed","subs":["صالات ألعاب","بلايستيشن","صالات رياضية","ملاعب","أدوات رياضية","حدائق ومتنزهات","شحن ألعاب"]},{"id":"spaces","n":"مساحات عمل وكافيهات","c":"#2b1d14","subs":["مساحات عمل","قاعات اجتماعات","كافيهات","حجز قاعات"]},{"id":"public","n":"خدمات عامة وطوارئ","c":"#c92a2a","subs":["مستشفيات","إسعاف","طوارئ","مساجد ومواقيت الصلاة","مراكز خدمة عامة","روابط المساعدات"]},{"id":"digital","n":"خدمات رقمية","c":"#14112b","subs":["اشتراكات برامج وتطبيقات","بطاقات شحن رقمية","استضافة ودومينات","تصميم مواقع","تطبيقات الأعمال"]}];
+const AREAS=[
+ {id:"mont",n:"المنتزه",c:"#d9480f",pl:[["المنتزه",31.2880,30.0130],["المعمورة",31.2860,30.0400],["أبو قير",31.3180,30.0620],["ميامي",31.2700,29.9980],["سيدي بشر",31.2590,29.9830],["العصافرة",31.2490,29.9990]],st:["شارع الكورنيش","شارع خالد بن الوليد","شارع جمال عبد الناصر","شارع 45","طريق أبو قير"]},
+ {id:"east",n:"شرق",c:"#2b8a3e",pl:[["سموحة",31.2160,29.9430],["سيدي جابر",31.2200,29.9430],["سان ستيفانو",31.2455,29.9660],["ستانلي",31.2335,29.9490],["كليوباترا",31.2300,29.9560],["لوران",31.2395,29.9620],["رشدي",31.2290,29.9430],["الإبراهيمية",31.2105,29.9235],["سبورتنج",31.2160,29.9210]],st:["شارع سوريا","شارع فوزي معاذ","طريق الحرية","شارع أبو قير","شارع الملكة فريدة","شارع مصطفى كامل"]},
+ {id:"mid",n:"وسط",c:"#7048e8",pl:[["محطة الرمل",31.2007,29.9006],["المنشية",31.1980,29.8950],["محرم بك",31.1850,29.9170],["الشاطبي",31.2073,29.9122],["العطارين",31.1935,29.9030]],st:["شارع سعد زغلول","شارع فؤاد","شارع النبي دانيال","شارع الإسكندر الأكبر","شارع صفية زغلول"]},
+ {id:"gum",n:"الجمرك واللبان",c:"#b08d1e",pl:[["الجمرك",31.1850,29.8800],["اللبان",31.1830,29.8700],["كرموز",31.1770,29.8950],["الأنفوشي",31.2090,29.8800]],st:["شارع الميناء الشرقي","شارع الأنفوشي","شارع الترام","شارع الحرية"]},
+ {id:"west",n:"غرب",c:"#c2255c",pl:[["العجمي",31.1000,29.7800],["الدخيلة",31.1380,29.8000],["الهانوفيل",31.1050,29.7700],["البيطاش",31.0900,29.7500]],st:["الطريق الساحلي","شارع الجيش","شارع الخمسين","شارع الشاطئ"]},
+ {id:"borg",n:"العامرية وبرج العرب",c:"#0b7a83",pl:[["العامرية",30.9700,29.8000],["برج العرب",30.8500,29.5800],["برج العرب الجديدة",30.9100,29.6200]],st:["الطريق الصحراوي","شارع المنطقة الصناعية","الطريق الدولي"]}
+];
+const BR=["النورس","الفنار","قايتباي","المنارة","اللؤلؤة","الأنفوشي","الصدف","المتوسط","العروس","الشاطئ","الميناء","الإسكندرية"];
+const HR=["8:00 ص – 10:00 م","9:00 ص – 11:00 م","24 ساعة","10:00 ص – 12:00 م","7:00 ص – 5:00 م"];
+let seed=20271;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const DATA=[];let k=0;
+CATS.forEach(c=>c.subs.forEach((s,si)=>{for(let j=0;j<4;j++,k++){
+ const W=[.22,.30,.18,.12,.12,.06];let r0=rnd(),ai=0;while(ai<5&&r0>W[ai]){r0-=W[ai];ai++}const a=AREAS[ai],p=a.pl[Math.floor(rnd()*a.pl.length)],br=BR[(k*5+j*3+si)%BR.length];
+ DATA.push({id:"s"+k,name:s+" "+br,cat:c.id,sub:s,area:a.id,place:p[0],street:a.st[(k+j)%a.st.length],
+  lat:+(p[1]+(rnd()-.5)*.012).toFixed(5),lng:+(p[2]+(rnd()-.5)*.012).toFixed(5),hours:HR[k%HR.length],h:"alex.biz."+(k+101)}) }}));
+const catBy=Object.fromEntries(CATS.map(c=>[c.id,c])),areaBy=Object.fromEntries(AREAS.map(a=>[a.id,a]));
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const norm=s=>s.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();
+const st={cat:"all",sub:"",area:"all",q:"",view:"list",n:60};
+let PH={};/* صور حقيقية اختيارية: photos/manifest.json  {"s12":["photos/a.jpg"],"cat:food":["photos/b.jpg"],"sub:مطاعم":[...]} */
+/* ---- illustrated storefronts (placeholders until real photos are added) ---- */
+const hash=s=>[...s].reduce((a,ch)=>a+ch.charCodeAt(0),0);
+function art(b,v){const c=catBy[b.cat].c,h=hash(b.id)%4,bg=["#eadfcf","#dfe9f1","#f1e0e0","#e1eedd"][h],nm=esc(b.name.length>22?b.name.slice(0,22)+"…":b.name);
+ const goods=Array.from({length:6},(_,i)=>`<rect x="${52+i*38}" y="${138-((i*9+h*5)%30)}" width="28" height="${44+((i*9+h*5)%30)}" rx="4" fill="${c}" opacity="${.4+i*.08}"/>`).join("");
+ let body;
+ if(v===0)body=`<rect y="196" width="320" height="44" fill="#cdc3b4"/><rect x="16" y="22" width="288" height="176" fill="#fbf8f3"/><rect x="16" y="22" width="288" height="40" fill="${c}"/><text x="160" y="49" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">${nm}</text>${Array.from({length:9},(_,i)=>`<rect x="${16+i*32}" y="62" width="16" height="22" fill="${i%2?"#fff":c}" opacity=".9"/>`).join("")}<rect x="34" y="98" width="170" height="98" fill="#bcd5dd"/>${goods}<rect x="222" y="104" width="62" height="92" fill="${c}" opacity=".85"/><circle cx="272" cy="152" r="3" fill="#fff"/>`;
+ else if(v===1)body=`<rect y="170" width="320" height="70" fill="#d6cbb9"/>${[0,1,2].map(r=>`<rect x="20" y="${34+r*46}" width="280" height="6" fill="#8b7355"/>${Array.from({length:8},(_,i)=>`<rect x="${28+i*34}" y="${r*46+8}" width="24" height="${28}" rx="3" fill="${c}" opacity="${.35+((i+r)%4)*.15}"/>`).join("")}`).join("")}<text x="160" y="226" text-anchor="middle" font-size="16" font-weight="700" fill="#4a4036">${nm}</text>`;
+ else body=`<rect y="150" width="320" height="90" fill="#cfc3b0"/><rect x="40" y="110" width="240" height="14" rx="4" fill="#7b6548"/>${Array.from({length:5},(_,i)=>`<circle cx="${70+i*45}" cy="${92-((i+h)%3)*6}" r="${20+((i+h)%3)*4}" fill="${c}" opacity="${.5+i*.1}"/>`).join("")}<text x="160" y="196" text-anchor="middle" font-size="17" font-weight="700" fill="#3e352b">${esc(b.sub)}</text>`;
+ return `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="320" height="240" fill="${bg}"/>${body}</svg>`}
+const photos=b=>{const r=PH[b.id]||PH["sub:"+b.sub]||PH["cat:"+b.cat];return r&&r.length?r:null};
+const pic=(b,v=0)=>{const p=photos(b);return p?`<img loading="lazy" alt="${esc(b.name)}" src="${esc(p[v%p.length])}">`:art(b,v)};
+const real=b=>!!photos(b);
+const badge=b=>real(b)?"":'<span class="mitha">مثال</span>';
+/* ---- filtering ---- */
+const match=b=>(st.cat==="all"||b.cat===st.cat)&&(!st.sub||b.sub===st.sub)&&(st.area==="all"||b.area===st.area)&&(!st.q||norm(b.name+" "+b.place+" "+b.street+" "+catBy[b.cat].n).includes(norm(st.q)));
+const rows=()=>DATA.filter(match);
+function renderAreas(){$("areas").innerHTML=[{id:"all",n:"كل المناطق"},...AREAS].map(a=>`<button class="chip" data-a="${a.id}" aria-pressed="${st.area===a.id}">${a.n}</button>`).join("")}
+function renderTabs(){$("tabs").innerHTML=[{id:"all",n:"كل الأقسام",c:"#0b5fa5"},...CATS].map(c=>`<button class="tab" data-c="${c.id}" style="--c:${c.c}" aria-pressed="${st.cat===c.id}">${c.n}<span class="n">${DATA.filter(b=>(c.id==="all"||b.cat===c.id)&&(st.area==="all"||b.area===st.area)).length}</span></button>`).join("")}
+function renderSubs(){const c=catBy[st.cat],el=$("subs");if(!c){el.hidden=true;return}el.hidden=false;el.style.setProperty("--c",c.c);
+ el.innerHTML=[{n:"الكل",v:""},...c.subs.map(s=>({n:s,v:s}))].map(s=>`<button class="sub" style="--c:${c.c}" data-s="${esc(s.v)}" aria-pressed="${st.sub===s.v}">${esc(s.n)}</button>`).join("")}
+const entry=b=>`<button class="entry" data-id="${b.id}"><span class="thumb">${pic(b)}${badge(b)}</span><span><h3>${esc(b.name)}</h3><span class="l2">${esc(catBy[b.cat].n)} · ${esc(b.sub)}</span><div class="l3">${esc(b.street)}، ${esc(b.place)}</div></span></button>`;
+function render(){renderTabs();renderSubs();const r=rows(),c=catBy[st.cat];
+ $("pt").textContent=(c?c.n:"كل الأقسام")+(st.sub?" › "+st.sub:"");$("pm").textContent=r.length+" نشاط"+(st.area!=="all"?" في "+areaBy[st.area].n:" في الإسكندرية");
+ $("stats").innerHTML=`<span><b>${DATA.length}</b> نشاط</span><span><b>${CATS.length}</b> قسماً</span><span><b>${CATS.reduce((n,c)=>n+c.subs.length,0)}</b> قسماً فرعياً</span><span><b>${AREAS.length}</b> مناطق</span>`;
+ $("lv").hidden=st.view!=="list";$("mv").hidden=st.view!=="map";$("models").hidden=st.view!=="models";
+ document.querySelectorAll(".viewsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.view));
+ if(st.view==="list"){$("list").innerHTML=r.slice(0,st.n).map(entry).join("")||'<p class="note">لا نتائج.</p>';$("more").hidden=r.length<=st.n;showcase(r)}
+ else if(st.view==="map")drawMap(r);else drawModels()}
+function showcase(r){const pick=r.filter((_,i)=>i%Math.max(1,Math.floor(r.length/24))===0).slice(0,24);
+ $("show").innerHTML=`<h2>معرض الصور (${pick.length} من ${r.length})</h2><div class="strip">${pick.map(b=>`<button data-z="${b.id}">${pic(b,1)}${badge(b)}<span class="cap">${esc(b.name)}</span></button>`).join("")}</div>`}
+/* ---- maps (Leaflet + OpenStreetMap) ---- */
+const maps=[];const tile=()=>L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"});
+function mk(el,view,zoom){const m=L.map(el,{scrollWheelZoom:false}).setView(view,zoom);tile().addTo(m);maps.push(m);return m}
+function clearMaps(){maps.splice(0).forEach(m=>m.remove())}
+const dot=(b,m,r=6)=>L.circleMarker([b.lat,b.lng],{radius:r,color:"#fff",weight:2,fillColor:catBy[b.cat].c,fillOpacity:.95}).addTo(m).on("click",()=>openCard(b.id)).bindTooltip(b.name);
+function drawMap(r){clearMaps();const m=mk("map",[31.2,29.92],11);r.slice(0,400).forEach(b=>dot(b,m));
+ if(r.length){const g=L.latLngBounds(r.slice(0,400).map(b=>[b.lat,b.lng]));m.fitBounds(g.pad(.1))}setTimeout(()=>m.invalidateSize(),50)}
+function drawModels(){clearMaps();$("models").innerHTML=`<div class="mapgrid">
+ <div class="mapcard"><h3>1 · خريطة المحافظة كاملة</h3><p>كل الأنشطة بلون قسمها.</p><div class="map" id="m1"></div></div>
+ <div class="mapcard"><h3>2 · خريطة المناطق بالأعداد</h3><p>دائرة لكل منطقة بعدد أنشطتها، والضغط يفتح قائمتها.</p><div class="map" id="m2"></div></div>
+ <div class="mapcard"><h3>3 · خريطة الكورنيش</h3><p>خط الكورنيش من أبو قير إلى الجمرك مع الأنشطة القريبة منه.</p><div class="map" id="m3"></div></div>
+ <div class="mapcard"><h3>4 · كثافة الأنشطة</h3><p>مناطق الازدحام التجاري بدوائر شفافة.</p><div class="map" id="m4"></div></div>
+ <div class="mapcard"><h3>5 · خريطة قسم واحد: المطاعم والكافيهات</h3><p>مثال لعرض قسم بمفرده على الخريطة.</p><div class="map" id="m5"></div></div>
+ <div class="mapcard"><h3>6 · الإسكندرية الكبرى (من أبو قير إلى برج العرب)</h3><p>خريطة بمقياس واسع للمحافظة.</p><div class="map" id="m6"></div></div></div>`;
+ const all=DATA.filter(b=>st.area==="all"||b.area===st.area);
+ let m=mk("m1",[31.22,29.93],11);all.filter((_,i)=>i%2===0).forEach(b=>dot(b,m,5));
+ m=mk("m2",[31.2,29.9],10);AREAS.forEach(a=>{const n=DATA.filter(b=>b.area===a.id).length,p=a.pl[0];L.circleMarker([p[1],p[2]],{radius:14+n/14,color:"#fff",weight:2,fillColor:a.c,fillOpacity:.8}).addTo(m).bindTooltip(a.n+" · "+n,{permanent:true,direction:"center",className:"lt"}).on("click",()=>{st.area=a.id;st.view="list";st.n=60;renderAreas();render();scrollTo(0,0)})});
+ const cor=[[31.3180,30.0620],[31.2885,30.0150],[31.2700,29.9990],[31.2590,29.9830],[31.2455,29.9660],[31.2335,29.9490],[31.2137,29.9000],[31.2090,29.8800],[31.1980,29.8800],[31.1850,29.8740]];
+ m=mk("m3",[31.24,29.96],11);L.polyline(cor,{color:"#0b5fa5",weight:5,opacity:.8}).addTo(m);
+ DATA.filter(b=>["food","spaces","fun","beauty"].includes(b.cat)&&b.street==="شارع الكورنيش").slice(0,60).forEach(b=>dot(b,m,6));m.fitBounds(L.latLngBounds(cor).pad(.1));
+ m=mk("m4",[31.2,29.92],11);all.forEach(b=>L.circle([b.lat,b.lng],{radius:350,stroke:false,fillColor:"#d9480f",fillOpacity:.12}).addTo(m));
+ m=mk("m5",[31.22,29.93],11);DATA.filter(b=>b.cat==="food"||b.cat==="spaces").forEach(b=>dot(b,m,6));
+ m=mk("m6",[31.05,29.8],9);DATA.forEach(b=>dot(b,m,3));
+ setTimeout(()=>maps.forEach(x=>x.invalidateSize()),80)}
+/* ---- card ---- */
+let cur=null,gi=0,mini=null;
+function openCard(id){const b=DATA.find(x=>x.id===id);if(!b)return;cur=b;gi=0;const c=catBy[b.cat],d=$("card");
+ d.innerHTML=`<button class="x" onclick="card.close()" aria-label="إغلاق">✕</button><div class="cbody" style="--c:${c.c}">
+ <div class="shot" id="shot" title="اضغط للتكبير">${pic(b,0)}${badge(b)}</div>
+ <div class="gal">${[0,1,2].map(i=>`<button data-g="${i}" aria-current="${i===0}">${pic(b,i)}</button>`).join("")}</div>
+ <div><h2 style="margin:0">${esc(b.name)}</h2><div class="note">${esc(c.n)} · ${esc(b.sub)}</div></div>
+ <div>📍 ${esc(b.street)}، ${esc(b.place)}، الإسكندرية</div><div>🕒 ${b.hours}</div>
+ <div>📞 <span class="phone">01X XXXX XXXX</span> <span class="note">(رقم تجريبي)</span></div>
+ <div class="note">فيسبوك / إنستغرام: @${b.h}</div>
+ <div class="minimap" id="mini"></div>
+ <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${b.lat},${b.lng}">افتح في خرائط جوجل</a><button class="btn ghost" onclick="card.close()">إغلاق</button></div></div>`;
+ d.showModal();if(mini)mini.remove();mini=L.map("mini",{zoomControl:false,scrollWheelZoom:false}).setView([b.lat,b.lng],15);tile().addTo(mini);L.circleMarker([b.lat,b.lng],{radius:9,color:"#fff",weight:3,fillColor:c.c,fillOpacity:1}).addTo(mini);setTimeout(()=>mini.invalidateSize(),60)}
+function zoomPic(b,v){$("zb").innerHTML=pic(b,v)+badge(b);$("zoom").showModal()}
+/* ---- events ---- */
+document.addEventListener("click",e=>{const t=e.target;let x;
+ if(x=t.closest("[data-a]")){st.area=x.dataset.a;st.n=60;renderAreas();render()}
+ else if(x=t.closest("[data-c]")){st.cat=x.dataset.c;st.sub="";st.n=60;render()}
+ else if(x=t.closest("[data-s]")){st.sub=x.dataset.s;st.n=60;render()}
+ else if(x=t.closest("[data-v]")){st.view=x.dataset.v;render()}
+ else if(x=t.closest("[data-id]"))openCard(x.dataset.id);
+ else if(x=t.closest("[data-z]"))zoomPic(DATA.find(b=>b.id===x.dataset.z),1);
+ else if(x=t.closest("[data-g]")){gi=+x.dataset.g;$("shot").innerHTML=pic(cur,gi)+badge(cur);document.querySelectorAll("[data-g]").forEach(g=>g.setAttribute("aria-current",+g.dataset.g===gi))}
+ else if(t.closest("#shot"))zoomPic(cur,gi);
+ else if(t.closest("#zoom .x")||t.id==="zoom")$("zoom").close();
+ else if(t.id==="more"){st.n+=60;render()}});
+$("sf").addEventListener("submit",e=>{e.preventDefault();st.q=$("q").value.trim();st.n=60;render()});
+$("q").addEventListener("input",()=>{st.q=$("q").value.trim();st.n=60;render()});
+renderAreas();render();
+fetch("photos/manifest.json").then(r=>r.ok?r.json():{}).then(j=>{PH=j;render()}).catch(()=>{});
+
+</script>
+<style>.lt{background:none;border:0;box-shadow:none;color:#fff;font-weight:700;text-shadow:0 0 3px #000}</style>
+</body>
+</html>
